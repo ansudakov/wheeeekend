@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-11-26T12:53:04.776Z",
+  "syncedAt": "2026-12-01T08:09:43.125Z",
   "sources": [
-    "Узнай Москву (um.mos.ru API v1 — места, музеи, особняки, маршруты)"
+    "Узнай Москву (um.mos.ru API v2 — места, музеи, особняки, маршруты)"
   ],
   "sourceStatus": {
     "umMos": "ok",
@@ -1478,7 +1478,7 @@
       "aliases": [
         "экспозиция «цифровые технологии москвы» в парке искусств «музеон». форум-фестиваль «территория будущего. москва 2030»."
       ],
-      "description": "Музей Цифровые технологии Москвы в Парке искусств Муезон — мультимедийная экспозиция о цифровой экосистеме столицы. Интерактивное приключение Путь ИТ-Героя.",
+      "description": "Музейное и выставочное пространство Москвы (Парк искусств «Музеон», ул. Крымский Вал, 10).",
       "secretTip": "Адрес: Парк искусств «Музеон», ул. Крымский Вал, 10",
       "exhibitions": [
         {
@@ -1487,7 +1487,7 @@
           "type": "Музейная экспозиция / Выставка",
           "until": "Актуально сейчас",
           "price": "По билетам / регистрации",
-          "highlight": "Музей Цифровые технологии Москвы в Парке искусств Муезон — мультимедийная экспозиция о цифровой экосистеме столицы. Интерактивное приключение Путь ИТ-Героя."
+          "highlight": "Музейное и выставочное пространство Москвы (Парк искусств «Музеон», ул. Крымский Вал, 10)."
         }
       ]
     },
@@ -3127,7 +3127,7 @@
       "aliases": [
         "воссозданный старый крымский мост"
       ],
-      "description": "До нынешнего Крымского моста на этом участке Москвы-реки существовали брод, платный перевоз, наплавная переправа, деревянный мост на сваях и ажурная металлическая конструкция с псевдоготическими башнями. Мост 1873 года позднее передвинули вниз по течению, а об",
+      "description": "До нынешнего Крымского моста на этом участке Москвы-реки существовали брод, платный перевоз, наплавная переправа, деревянный мост на сваях и ажурная металлическая конструкция с псевдоготическими башнями. Мост 1873 года позднее передвинули вниз по течению. Обли",
       "secretTip": ""
     },
     {
@@ -3757,6 +3757,25 @@
   ],
   "officialRoutes": [
     {
+      "id": "um_route_430",
+      "umId": 430,
+      "name": "Маршрут по Москве Маршала Победы Георгия Жукова",
+      "slug": "marshrut-po-moskve-marshala-pobedy-georgiya-zhukova",
+      "coords": [
+        55.76063123846208,
+        37.61526722431882
+      ],
+      "finishCoords": [
+        55.760291611634,
+        37.593603439331
+      ],
+      "routePointsCount": 8,
+      "lengthMeters": 11501,
+      "timeMinutes": 136,
+      "imageUrl": "https://um.mos.ru/content/miniature/route/6b0d3776daf6f.jpg",
+      "sourceUrl": "https://um.mos.ru/routes/marshrut-po-moskve-marshala-pobedy-georgiya-zhukova/"
+    },
+    {
       "id": "um_route_429",
       "umId": 429,
       "name": "Маршрут по Москве великого лексикографа Владимира Даля",
@@ -3960,8 +3979,8 @@
         37.553649253845
       ],
       "routePointsCount": 6,
-      "lengthMeters": 15289,
-      "timeMinutes": 204,
+      "lengthMeters": 15216,
+      "timeMinutes": 203,
       "imageUrl": "https://um.mos.ru/content/miniature/route/6a63363a95286.jpg",
       "sourceUrl": "https://um.mos.ru/routes/marshrut-po-moskve-aktrisy-teatra-sovremennik-marii-anikanovoy/"
     },
@@ -3979,7 +3998,7 @@
         37.605463
       ],
       "routePointsCount": 17,
-      "lengthMeters": 4126,
+      "lengthMeters": 4130,
       "timeMinutes": 48,
       "imageUrl": "https://um.mos.ru/content/miniature/route/6a63439e2866c.jpg",
       "sourceUrl": "https://um.mos.ru/routes/vyhodnoy-s-naslediem-26-iyulya-2026-g-marshrut-po-ulicam-prechistenka-i-ostozhenka/"
@@ -4021,25 +4040,6 @@
       "timeMinutes": 66,
       "imageUrl": "https://um.mos.ru/content/miniature/route/6a6342f553e9b.jpg",
       "sourceUrl": "https://um.mos.ru/routes/vyhodnoy-s-naslediem-25-iyulya-2026-g-ot-komsomolskoy-ploschadi-po-basmannomu-rayonu/"
-    },
-    {
-      "id": "um_route_415",
-      "umId": 415,
-      "name": "«Выходной с наследием» 26 июля 2026 г.: от Белорусской до Достоевской",
-      "slug": "vyhodnoy-s-naslediem-26-iyulya-2026-g-ot-belorusskoy-do-dostoevskoy",
-      "coords": [
-        55.775443530926,
-        37.5826527545
-      ],
-      "finishCoords": [
-        55.783638342179,
-        37.610481977463
-      ],
-      "routePointsCount": 16,
-      "lengthMeters": 8182,
-      "timeMinutes": 95,
-      "imageUrl": "https://um.mos.ru/content/miniature/route/6a6314e02ad6e.jpg",
-      "sourceUrl": "https://um.mos.ru/routes/vyhodnoy-s-naslediem-26-iyulya-2026-g-ot-belorusskoy-do-dostoevskoy/"
     }
   ]
 }
