@@ -142,7 +142,7 @@ async function fetchKudaGoMoscow(seenNames) {
 
 async function fetchCatalogue(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error(`Source returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Source ${url} returned HTTP ${response.status}`);
   const data = await response.json();
   if (!Array.isArray(data.result)) throw new Error("Unexpected source format; previous catalogue retained");
   return data;
@@ -152,16 +152,16 @@ async function syncMoscowData() {
   console.log("Загружаем данные из «Узнай Москву» (um.mos.ru) и KudaGo API...");
 
   const [rPlaces, rMuseums, rHouses, rRoutes] = await Promise.all([
-    fetchCatalogue("https://um.mos.ru/api/v1/places/?page=1&pageSize=60"),
-    fetchCatalogue("https://um.mos.ru/api/v1/museums/?page=1&pageSize=60"),
-    fetchCatalogue("https://um.mos.ru/api/v1/houses/?page=1&pageSize=80"),
-    fetchCatalogue("https://um.mos.ru/api/v1/routes/?page=1&pageSize=30")
+    fetchCatalogue("https://um.mos.ru/api/v2/places/?page=1&pageSize=60"),
+    fetchCatalogue("https://um.mos.ru/api/v2/museums/?page=1&pageSize=60"),
+    fetchCatalogue("https://um.mos.ru/api/v2/houses/?page=1&pageSize=80"),
+    fetchCatalogue("https://um.mos.ru/api/v2/routes/?page=1&pageSize=30")
   ]);
 
   const importedPlaces = [];
   const seenNames = new Set(PLACES.map((p) => p.name.toLowerCase()));
 
-  // 1. Парки и территории из um.mos.ru/api/v1/places
+  // 1. Парки и территории из um.mos.ru/api/v2/places
   for (const item of rPlaces.result || []) {
     if (!Array.isArray(item.coordinates) || item.coordinates.length < 2) continue;
     const coords = [Number(item.coordinates[0]), Number(item.coordinates[1])];
@@ -209,7 +209,7 @@ async function syncMoscowData() {
     });
   }
 
-  // 2. Музеи и выставки из um.mos.ru/api/v1/museums
+  // 2. Музеи и выставки из um.mos.ru/api/v2/museums
   for (const item of rMuseums.result || []) {
     if (!Array.isArray(item.coordinates) || item.coordinates.length < 2) continue;
     const coords = [Number(item.coordinates[0]), Number(item.coordinates[1])];
@@ -270,7 +270,7 @@ async function syncMoscowData() {
     });
   }
 
-  // 3. Знаковые дома, особняки и палаты из um.mos.ru/api/v1/houses
+  // 3. Знаковые дома, особняки и палаты из um.mos.ru/api/v2/houses
   for (const item of (rHouses.result || []).slice(0, 45)) {
     if (!Array.isArray(item.coordinates) || item.coordinates.length < 2) continue;
     const coords = [Number(item.coordinates[0]), Number(item.coordinates[1])];
@@ -322,7 +322,7 @@ async function syncMoscowData() {
   const kudagoPlaces = await fetchKudaGoMoscow(seenNames);
   importedPlaces.push(...kudagoPlaces);
 
-  // 5. Готовые авторские маршруты из um.mos.ru/api/v1/routes
+  // 5. Готовые авторские маршруты из um.mos.ru/api/v2/routes
   const officialRoutes = (rRoutes.result || [])
     .filter((r) => Array.isArray(r.coordinates) && r.coordinates.length === 2)
     .slice(0, 15)
@@ -348,7 +348,7 @@ async function syncMoscowData() {
       {
         syncedAt: new Date().toISOString(),
         sources: [
-          "Узнай Москву (um.mos.ru API v1 — места, музеи, особняки, маршруты)",
+          "Узнай Москву (um.mos.ru API v2 — места, музеи, особняки, маршруты)",
           ...(kudagoPlaces.length ? ["KudaGo Public API v1.4 — места и подтверждённые текущие выставки"] : [])
         ],
         sourceStatus: { umMos: "ok", kudago: kudagoPlaces.length ? "ok" : "unavailable" },
