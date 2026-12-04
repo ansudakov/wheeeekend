@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T08:11:56.446Z",
+  "syncedAt": "2026-12-04T04:34:45.847Z",
   "sources": [
     "Узнай Москву (um.mos.ru API v2 — места, музеи, особняки, маршруты)"
   ],
@@ -3770,8 +3770,8 @@
         37.593603439331
       ],
       "routePointsCount": 8,
-      "lengthMeters": 11501,
-      "timeMinutes": 136,
+      "lengthMeters": 11491,
+      "timeMinutes": 139,
       "imageUrl": "https://um.mos.ru/content/miniature/route/6b0d3776daf6f.jpg",
       "sourceUrl": "https://um.mos.ru/routes/marshrut-po-moskve-marshala-pobedy-georgiya-zhukova/"
     },
