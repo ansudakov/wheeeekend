@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:41:36.850Z",
+  "generatedAt": "2026-12-17T10:08:18.556Z",
   "clusters": [
     {
       "id": "basmanny",
@@ -6580,7 +6580,7 @@
     }
   ],
   "sourcesMeta": {
-    "syncedAt": "2026-12-14T19:41:36.842Z",
+    "syncedAt": "2026-12-17T10:08:18.541Z",
     "totalPlacesCount": 210,
     "umMosCount": 147,
     "sources": [
